@@ -148,7 +148,7 @@ async function askAI(q){
  if(!K||K==='__GEMINI_KEY__'){S.ai.push({r:'a',t:'AI की key नहीं भरी है (GitHub Secret का नाम GEMINI_KEY जाँचें)।'});return}
  const U=[`https://generativelanguage.googleapis.com/v1beta/models/${C.geminiModel}:generateContent?key=${K}`,`https://aiplatform.googleapis.com/v1/publishers/google/models/${C.geminiModel}:generateContent?key=${K}`];
  if(K.startsWith('AQ.'))U.reverse();
- const body=t=>JSON.stringify({systemInstruction:{parts:[{text:AI_RULES}]},...(t?{tools:[{googleSearch:{}}]}:{}),generationConfig:{temperature:.8,maxOutputTokens:2048,thinkingConfig:{thinkingBudget:0}},contents:S.ai.slice(-12).map(m=>({role:m.r==='u'?'user':'model',parts:[{text:m.t}]}))});
+ const body=t=>JSON.stringify({systemInstruction:{parts:[{text:AI_RULES}]},...(t?{tools:[{googleSearch:{}}]}:{}),generationConfig:{temperature:.8,maxOutputTokens:2048},contents:S.ai.slice(-12).map(m=>({role:m.r==='u'?'user':'model',parts:[{text:m.t}]}))});
  let txt='',err='';
  for(const u of U){for(const t of [true,false]){
   try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:body(t)}),j=await r.json();

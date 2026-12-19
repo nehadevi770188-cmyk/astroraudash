@@ -15,5 +15,5 @@ export const CONFIG = {
   adminPin: '9999',           // एडमिन PIN — बदल दें
   jitsiDomain: 'meet.jit.si', // वीडियो/ऑडियो कॉल सर्वर (नीचे README देखें)
   geminiKey: '__GEMINI_KEY__',  // बिल्ड के समय GitHub Secret GEMINI_KEY से भरा जाता है              // AI ज्योतिष के लिए Google Gemini API key
-  geminiModel: 'gemini-2.5-flash' // मॉडल का नाम (Google AI Studio में जाँच लें)
+  geminiModel: 'gemini-3.5-flash-lite' // मॉडल का नाम (Google AI Studio में जाँच लें)
 };
